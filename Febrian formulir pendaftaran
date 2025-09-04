@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Pendaftaran</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 20px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: bold;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+    input, select {
+      padding: 8px;
+      width: 250px;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      background: white;
+      border: 2px solid orange;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: orange;
+      color: white;
+    }
+    .data-pribadi {
+      margin-top: 30px;
+      text-align: left;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <h1>FORMULIR PENDAFTARAN</h1>
+
+  <form id="formPendaftaran">
+    <label>Nama:</label>
+    <input type="text" id="nama" required>
+
+    <label>Tanggal Lahir:</label>
+    <input type="text" id="tglLahir" placeholder="" required>
+
+    <label>Jenis Kelamin:</label>
+    <select id="jk" required>
+      <option value="Laki-laki">Laki-laki</option>
+      <option value="Perempuan">Perempuan</option>
+    </select>
+
+    <label>Alamat:</label>
+    <input type="text" id="alamat" required>
+
+    <label>Hobi:</label>
+    <input type="text" id="hobi" required><br><br>
+
+    <button type="submit">Kirim</button>
+  </form>
+
+  <div class="data-pribadi" id="output"></div>
+
+  <script>
+    document.getElementById("formPendaftaran").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let nama = document.getElementById("nama").value;
+      let tglLahir = document.getElementById("tglLahir").value;
+      let jk = document.getElementById("jk").value;
+      let alamat = document.getElementById("alamat").value;
+      let hobi = document.getElementById("hobi").value;
+
+      document.getElementById("output").innerHTML = `
+        <h2>DATA PRIBADI</h2>
+        <p><b>Nama:</b> ${nama}</p>
+        <p><b>Tanggal Lahir:</b> ${tglLahir}</p>
+        <p><b>Jenis Kelamin:</b> ${jk}</p>
+        <p><b>Alamat:</b> ${alamat}</p>
+        <p><b>Hobi:</b> ${hobi}</p>
+      `;
+    });
+  </script>
+</body>
+</html>
